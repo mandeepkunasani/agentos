@@ -23,6 +23,14 @@ class Vector(TypeDecorator):
     impl = JSON
     cache_ok = True
 
+    class comparator_factory(JSON.Comparator):
+        # TypeDecorator does not inherit pgvector's comparator, so expose the operators we use.
+        def cosine_distance(self, other):
+            return self.op("<=>", return_type=Float)(other)
+
+        def l2_distance(self, other):
+            return self.op("<->", return_type=Float)(other)
+
     def load_dialect_impl(self, dialect):
         if dialect.name == "postgresql":
             from pgvector.sqlalchemy import Vector as PGVector
