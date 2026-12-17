@@ -4,6 +4,16 @@ Create agents, connect them into workflows on a visual canvas, run them on a Lan
 
 > **No API key needed to try it.** Without `OPENAI_API_KEY` / `ANTHROPIC_API_KEY`, agents use the **local demo provider**: deterministic rules that exercise tool calls, routing, structured output and review loops. **It never calls a language model**, every demo answer starts with a "Demo provider output" banner, and the UI says so. Add a key (or point `OPENAI_BASE_URL` at Ollama) to use real models.
 
+## Live demo
+
+| | |
+|---|---|
+| App | https://agentos-mandeep.netlify.app |
+| API | https://agentos-api-ax5m.onrender.com (docs at `/docs`) |
+| Demo login | owner@agentos.local / Owner@12345 |
+
+Hosted on free tiers (Netlify + Render + Neon). The API sleeps when idle, so the first request after a break can take about a minute.
+
 ## Features
 
 | Area | Included |
